@@ -15,9 +15,14 @@ public class FirestoreContext {
 
     public Firestore firebase() {
         try {
+            var serviceAccount = new java.io.FileInputStream("/Users/jillsuarez/IdeaProjects/CSC325_Firebase_webview_Auth_StarterCode/src/main/resources/files/key.json");
+
+            System.out.println("KEY FOUND? " + (serviceAccount != null));
+
             FirebaseOptions options = new FirebaseOptions.Builder()
-                    .setCredentials(GoogleCredentials.fromStream(getClass().getResourceAsStream("/files/key.json")))
+                    .setCredentials(GoogleCredentials.fromStream(serviceAccount))
                     .build();
+
             FirebaseApp.initializeApp(options);
             System.out.println("Firebase is initialized");
         } catch (IOException ex) {
